@@ -1,5 +1,7 @@
 import os
 import pytest
+import time
+
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.remote.client_config import ClientConfig
@@ -117,6 +119,8 @@ def driver(request):
         drv = webdriver.Chrome(options=options)
 
     drv.get(base_url)
+
+    time.sleep(10)  # даём Qrator время на проверку
 
     WebDriverWait(drv, 15).until(
         lambda d: d.execute_script("return document.readyState") == "complete"
