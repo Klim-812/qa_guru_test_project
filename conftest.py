@@ -59,7 +59,10 @@ def driver(request):
         "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.59 Safari/537.36"
     )
-    options.add_argument("--disable-features=LocalNetworkAccessChecks")
+    options.add_argument("--disable-features=LocalNetworkAccessChecks,IsolateOrigins,site-per-process")
+    options.add_argument("--ignore-certificate-errors")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
 
     if headless:
         options.add_argument("--headless=new")
@@ -120,7 +123,7 @@ def driver(request):
 
     drv.get(base_url)
 
-    time.sleep(10)  # даём Qrator время на проверку
+    time.sleep(5)  # даём Qrator время на проверку
 
     WebDriverWait(drv, 15).until(
         lambda d: d.execute_script("return document.readyState") == "complete"
