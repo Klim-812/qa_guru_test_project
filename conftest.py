@@ -2,7 +2,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 from selenium import webdriver
-
+from selenium.webdriver.remote.client_config import ClientConfig
 from pages.lenta_site_home_page import LentaSiteHomePage
 from selenium.webdriver.support.ui import WebDriverWait
 from utils import attach
@@ -65,13 +65,39 @@ def driver(request):
 
     options.set_capability("goog:loggingPrefs", {"browser": "ALL"})
 
+    # Помощь от ИИ как обойти серт
+    # if remote_url:
+    #     # Берем логин и пароль (локально из .env, в Jenkins - из переменных окружения)
+    #     login = os.getenv("LOGIN")
+    #     password = os.getenv("PASSWORD")
+    #
+    #     # Собираем URL
+    #     auth_url = f"https://{login}:{password}@{remote_url}"
+    #
+    #     selenoid_capabilities = {
+    #         "browserName": browser,
+    #         "selenoid:options": {
+    #             "enableVNC": True,
+    #             "enableVideo": True
+    #         }
+    #     }
+    #     options.capabilities.update(selenoid_capabilities)
+    #
+    #     drv = webdriver.Remote(command_executor=auth_url, options=options)
     if remote_url:
-        # Берем логин и пароль (локально из .env, в Jenkins - из переменных окружения)
         login = os.getenv("LOGIN")
         password = os.getenv("PASSWORD")
 
-        # Собираем URL
-        auth_url = f"https://{login}:{password}@{remote_url}"
+        # Разбираем remote_url — ClientConfig ждёт host без https://
+        host = remote_url.replace("https://", "").replace("http://", "").split("/")[0]
+
+        client_config = ClientConfig(
+            remote_server_addr=host,
+            ignore_certificates=True,
+            username=login,
+            password=password,
+            keep_alive=True,
+        )
 
         selenoid_capabilities = {
             "browserName": browser,
@@ -82,7 +108,11 @@ def driver(request):
         }
         options.capabilities.update(selenoid_capabilities)
 
-        drv = webdriver.Remote(command_executor=auth_url, options=options)
+        drv = webdriver.Remote(
+            command_executor=f"https://{remote_url}",
+            options=options,
+            client_config=client_config,
+        )
     else:
         drv = webdriver.Chrome(options=options)
 
