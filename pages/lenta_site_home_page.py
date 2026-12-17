@@ -4,33 +4,33 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as ec
 from selenium.webdriver.common.action_chains import ActionChains
 
+
 class LentaSiteHomePage:
     LOGO = (By.CLASS_NAME, "logo__img")
 
     BUTTON_CATALOG = (By.CSS_SELECTOR, '[automation-id="button-catalog"]')
-    LEFT_BAR_CATALOGUE = (By.CSS_SELECTOR,'[automation-id="left-bar-catalogue-popup"]')
-    RIGHT_BAR_CATALOGUE = (By.CSS_SELECTOR,'[automation-id="right-bar-catalogue-popup"]')
+    LEFT_BAR_CATALOGUE = (By.CSS_SELECTOR, '[automation-id="left-bar-catalogue-popup"]')
+    RIGHT_BAR_CATALOGUE = (By.CSS_SELECTOR, '[automation-id="right-bar-catalogue-popup"]')
 
-    FIELD_INPUT_SEARCH = (By.CSS_SELECTOR,'[automation-id="header-search-input"]')
-    BUTTON_SEARCH = (By.CSS_SELECTOR,'[automation-id="headerSearchButton"]')
+    FIELD_INPUT_SEARCH = (By.CSS_SELECTOR, '[automation-id="header-search-input"]')
+    BUTTON_SEARCH = (By.CSS_SELECTOR, '[automation-id="headerSearchButton"]')
     SEARCH_PREVIEW = (By.CSS_SELECTOR, '[automation-id="search-preview"]')
     SEARCH_RESULTS_TITLE = (By.CSS_SELECTOR, "h1[class*='search-page-head-title']")
 
-    BUTTON_LOGIN = (By.CSS_SELECTOR,'[automation-id="login-button"]')
-    MODAL_WINDOW_AUTH = (By.CSS_SELECTOR,'[automation-id="popup-registry"]')
-    MODAL_HEADING_AUTH = (By.CSS_SELECTOR,'[automation-id="dialog-auth"]')
-    MODAL_SUBHEADING_AUTH = (By.CSS_SELECTOR,'[automation-id="sub-heading-auth-dialog"]')
-    BUTTON_CLOSE_MODAL = (By.CSS_SELECTOR,'[automation-id="dialog-close-desktop-button"]')
-    FIELD_INPUT_PHONE = (By.CSS_SELECTOR,'[automation-id="input-phone"]')
-    CHECK_BOX_MARKETING = (By.CSS_SELECTOR,'[automation-id="checkbox-marketing"]')
-    CHECK_BOX_RULES = (By.CSS_SELECTOR,'[automation-id="checkbox-rules-accept"]')
+    BUTTON_LOGIN = (By.CSS_SELECTOR, '[automation-id="login-button"]')
+    MODAL_WINDOW_AUTH = (By.CSS_SELECTOR, '[automation-id="popup-registry"]')
+    MODAL_HEADING_AUTH = (By.CSS_SELECTOR, '[automation-id="dialog-auth"]')
+    MODAL_SUBHEADING_AUTH = (By.CSS_SELECTOR, '[automation-id="sub-heading-auth-dialog"]')
+    BUTTON_CLOSE_MODAL = (By.CSS_SELECTOR, '[automation-id="dialog-close-desktop-button"]')
+    FIELD_INPUT_PHONE = (By.CSS_SELECTOR, '[automation-id="input-phone"]')
+    CHECK_BOX_MARKETING = (By.CSS_SELECTOR, '[automation-id="checkbox-marketing"]')
+    CHECK_BOX_RULES = (By.CSS_SELECTOR, '[automation-id="checkbox-rules-accept"]')
     BUTTON_GET_CODE = (By.CSS_SELECTOR, '[automation-id="get-code"] button')
-    BUTTON_CREATE_BUSINESS_ACC = (By.CSS_SELECTOR,'[automation-id="create-business-account-button"]')
+    BUTTON_CREATE_BUSINESS_ACC = (By.CSS_SELECTOR, '[automation-id="create-business-account-button"]')
 
-    BUTTON_CART = (By.CSS_SELECTOR,'[automation-id="button-cart"]')
-    BANNER_EMPTY_CART = (By.CSS_SELECTOR, '[automation-id="cart-empty"]') # текст еще есть
-    BUTTON_START_SHOPPING = (By.CSS_SELECTOR,'[automation-id="cart-empty-start-shopping-button"]')
-
+    BUTTON_CART = (By.CSS_SELECTOR, '[automation-id="button-cart"]')
+    BANNER_EMPTY_CART = (By.CSS_SELECTOR, '[automation-id="cart-empty"]')  # текст еще есть
+    BUTTON_START_SHOPPING = (By.CSS_SELECTOR, '[automation-id="cart-empty-start-shopping-button"]')
 
     def __init__(self, driver):
         self.driver = driver
@@ -63,7 +63,7 @@ class LentaSiteHomePage:
         return True
 
     @allure.step("Поиск через поле ввода")
-    def fill_field_input(self,product):
+    def fill_field_input(self, product):
         field = self.wait.until(ec.visibility_of_element_located(self.FIELD_INPUT_SEARCH))
         field.clear()
         field.send_keys(product)
@@ -105,7 +105,7 @@ class LentaSiteHomePage:
         return True
 
     @allure.step("Ввод номера телефона")
-    def fill_phone_number(self,phone):
+    def fill_phone_number(self, phone):
         field = self.wait.until(ec.visibility_of_element_located(self.FIELD_INPUT_PHONE))
         field.clear()
         field.send_keys(phone)
@@ -142,7 +142,6 @@ class LentaSiteHomePage:
         self.wait.until(ec.element_to_be_clickable(self.BUTTON_CART)).click()
         return self
 
-
     @allure.step("Проверка баннера в пустой корзине")
     def banner_empty_cart(self):
         self.wait.until(ec.visibility_of_element_located(self.BANNER_EMPTY_CART))
@@ -153,10 +152,3 @@ class LentaSiteHomePage:
     def button_start_shopping(self):
         self.wait.until(ec.visibility_of_element_located(self.BUTTON_START_SHOPPING))
         return True
-
-
-
-
-
-
-

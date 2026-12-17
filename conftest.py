@@ -5,10 +5,10 @@ from selenium import webdriver
 
 from pages.lenta_site_home_page import LentaSiteHomePage
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as ec
 from utils import attach
 
 load_dotenv(override=True)
+
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -38,6 +38,7 @@ def pytest_addoption(parser):
         default="",
         help="Selenoid URL (without auth)"
     )
+
 
 @pytest.fixture(scope="function")
 def driver(request):
@@ -99,6 +100,7 @@ def driver(request):
         attach.add_video(drv)
 
     drv.quit()
+
 
 @pytest.fixture(scope="function")
 def lenta_site_home_page(driver):
