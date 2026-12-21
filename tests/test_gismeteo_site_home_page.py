@@ -24,7 +24,7 @@ class TestGismeteoHomePage:
         assert gismeteo_home_page.check_login_form(), "Элементы формы авторизации не отображаются"
 
     @allure.story("Успешное отображение")
-    @allure.title("Провверка открытия списка поиска местоположения")
+    @allure.title("Проверка открытия списка поиска местоположения")
     @pytest.mark.regression
     def test_search_dropdown(self, gismeteo_home_page):
         gismeteo_home_page.open_search()
