@@ -38,7 +38,8 @@ class GismeteoHomePage:
 
     @allure.step("Открыть форму авторизации")
     def open_login(self):
-        return self.wait.until(ec.element_to_be_clickable(self.LOGIN_BUTTON)).click()
+        self.wait.until(ec.element_to_be_clickable(self.LOGIN_BUTTON)).click()
+        return self
 
     @allure.step("Проверить элементы формы авторизации")
     def check_login_form(self):
@@ -66,7 +67,8 @@ class GismeteoHomePage:
 
     @allure.step("Выбрать Санкт-Петербург")
     def select_saint_petersburg(self):
-        return self.wait.until(ec.element_to_be_clickable(self.CITY_RESULT)).click()
+        self.wait.until(ec.element_to_be_clickable(self.CITY_RESULT)).click()
+        return self
 
     @allure.step("Проверить открытие прогноза Санкт-Петербурга")
     def check_saint_petersburg(self):
@@ -82,7 +84,8 @@ class GismeteoHomePage:
 
     @allure.step("Открыть карты")
     def open_maps(self):
-        return self.wait.until(ec.visibility_of_element_located(self.MAPS)).click()
+        self.wait.until(ec.visibility_of_element_located(self.MAPS)).click()
+        return self
 
     @allure.step("Проверить, что пункт «Карты» активен")
     def check_maps_active(self):
